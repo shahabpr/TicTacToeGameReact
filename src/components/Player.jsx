@@ -1,28 +1,30 @@
 import {useState} from 'react'
 
-export default function Player({initialName, symbol}) {
-
-    const [playerName, setPlayerName] = useState(initialName)
-    function handlePlayerName(e){
-        setPlayerName(e.target.value)
-    }
+export default function Player({initialName, symbol, isActive}) {
 
     const [isEditing, setIsEditing] = useState(false)
+    const [playerName, setPlayerName] = useState(initialName)
+
     function handleEditButton() {
         setIsEditing(isEditing => !isEditing)
     }
 
-    let playerNameShow = <span className="player-name">{playerName}</span>
+    function handlePlayerName(e) {
+        setPlayerName(e.target.value)
+    }
+
+
+    let editablePlayerName = <span className="player-name">{playerName}</span>
 
     if (isEditing) {
-        playerNameShow = <input type="text" required value={playerName} onChange={handlePlayerName}/>
+        editablePlayerName = <input type="text" required value={playerName} onChange={handlePlayerName}/>
     }
 
 
     return (
-        <li>
+        <li className={isActive ? 'active' : undefined}>
             <span className="player">
-                {playerNameShow}
+                {editablePlayerName}
                 <span className="player-symbol">{symbol}</span>
             </span>
 
