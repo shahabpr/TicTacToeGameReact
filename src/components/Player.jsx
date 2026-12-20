@@ -1,6 +1,6 @@
 import {useState} from 'react'
 
-export default function Player({initialName, symbol, isActive}) {
+export default function Player({initialName, playerSymbol, isActive}) {
 
     const [isEditing, setIsEditing] = useState(false)
     const [playerName, setPlayerName] = useState(initialName)
@@ -25,7 +25,7 @@ export default function Player({initialName, symbol, isActive}) {
         <li className={isActive ? 'active' : undefined}>
             <span className="player">
                 {editablePlayerName}
-                <span className="player-symbol">{symbol}</span>
+                <span className="player-symbol">{playerSymbol}</span>
             </span>
 
             <button onClick={handleEditButton}>
