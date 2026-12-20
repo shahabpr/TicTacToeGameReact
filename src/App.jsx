@@ -5,28 +5,26 @@ import GameBoard from "./components/GameBoard.jsx";
 import Log from "./components/Log.jsx";
 
 export default function App() {
-
-    const [activePlayer , setActivePlayer] = useState('X')
     const [gameTurns, setGameTurns] = useState([])
-
-    function handleActivePlayer(rowIndex, colIndex){
-        setActivePlayer((curActivePlayer) => curActivePlayer === 'X' ? 'O' : 'X')
-
-        setGameTurns((prevGameTurns) =>{
-
+    // gameTurns is an array state that store each turn as an object {square: {row: rowIndex, col: colIndex}, player: curentPlayer}
+    function handleGameTurns(rowIndex, colIndex) {
+        setGameTurns((prevGameTurns) => {
             let curentPlayer = 'X'
-            if (prevGameTurns.length > 0 && prevGameTurns[0].player==='X'){
+            if (prevGameTurns.length > 0 && prevGameTurns[0].player === 'X') {
                 curentPlayer = 'O'
             }
-
+            // here we shift last pressed button info in first index of gameTurns array
+            // prevGameTurns array ~ previous gameTurns array
+            // info -> row , col , player symbol
             const updatedGameTurns = [
                 {square: {row: rowIndex, col: colIndex}, player: curentPlayer},
                 ...prevGameTurns,
             ]
-
+            // this return updatedGameTurns put in gameTurn state
             return updatedGameTurns
         })
-    }
+    };
+    const activePlayer = gameTurns.length > 0 && gameTurns[0].player === 'X' ? 'O' : 'X'
 
     return (
         <main>
@@ -44,7 +42,7 @@ export default function App() {
                     />
                 </ol>
                 <GameBoard
-                    onSelectSquare={handleActivePlayer}
+                    onSelectSquare={handleGameTurns}
                     turns={gameTurns}
                 />
             </div>

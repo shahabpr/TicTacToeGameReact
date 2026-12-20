@@ -17,7 +17,7 @@ export default function Player({initialName, playerSymbol, isActive}) {
     let editablePlayerName = <span className="player-name">{playerName}</span>
 
     if (isEditing) {
-        editablePlayerName = <input type="text" required value={playerName} onChange={handlePlayerName}/>
+        editablePlayerName = <input type="text" value={playerName} onChange={handlePlayerName}/>
     }
 
 
