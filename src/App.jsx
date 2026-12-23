@@ -6,25 +6,29 @@ import Log from "./components/Log.jsx";
 
 export default function App() {
     const [gameTurns, setGameTurns] = useState([])
-    // gameTurns is an array state that store each turn as an object {square: {row: rowIndex, col: colIndex}, player: curentPlayer}
+    // gameTurns is an array state that store turns one by one...
+    // ...as an object {square: {row: rowIndex, col: colIndex}, player: curentPlayer}
+
+    // this active player is defined based on the current gameTurns state independently
+    const activePlayer = gameTurns.length > 0 && gameTurns[0].player === 'X' ? 'O' : 'X'
+
     function handleGameTurns(rowIndex, colIndex) {
+        // prevGameTurns array ~ previous gameTurns array
         setGameTurns((prevGameTurns) => {
+            // define current player symbol
             let curentPlayer = 'X'
             if (prevGameTurns.length > 0 && prevGameTurns[0].player === 'X') {
                 curentPlayer = 'O'
             }
             // here we shift last pressed button info in first index of gameTurns array
-            // prevGameTurns array ~ previous gameTurns array
             // info -> row , col , player symbol
-            const updatedGameTurns = [
+            // this return updated gameTurns put in gameTurn state
+            return [
                 {square: {row: rowIndex, col: colIndex}, player: curentPlayer},
                 ...prevGameTurns,
             ]
-            // this return updatedGameTurns put in gameTurn state
-            return updatedGameTurns
         })
-    };
-    const activePlayer = gameTurns.length > 0 && gameTurns[0].player === 'X' ? 'O' : 'X'
+    }
 
     return (
         <main>
@@ -46,7 +50,9 @@ export default function App() {
                     turns={gameTurns}
                 />
             </div>
-            <Log />
+            <Log
+                turns={gameTurns}
+            />
         </main>
     )
 }
