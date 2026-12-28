@@ -4,6 +4,7 @@ import Player from "./components/Player.jsx";
 import GameBoard from "./components/GameBoard.jsx";
 import Log from "./components/Log.jsx";
 import WinedPlayer from "./components/WinedPlayer.jsx";
+import GameOver from "./components/GameOver.jsx";
 
 // هر خط برنده با ایندکس خانه‌ها (۰ تا ۸) تعریف شده است.
 // به جای شمردن دستی سطر و ستون و قطرها، کافی است هر ۸ خط برنده را بررسی کنیم
@@ -103,6 +104,7 @@ export default function App() {
                         isActive={activePlayer === 'O'}
                     />
                 </ol>
+                {winedPlayer && <GameOver winner={winedPlayer}/>}
                 <GameBoard
                     onSelectSquare={handleGameTurns}
                     turns={gameTurns}
@@ -112,7 +114,6 @@ export default function App() {
             <Log
                 turns={gameTurns}
             />
-            {winedPlayer && <GameBoard winner={winedPlayer}/>}
             <WinedPlayer wined={winedPlayer} isDraw={isDraw}/>
         </main>
     )
