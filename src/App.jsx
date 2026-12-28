@@ -112,6 +112,7 @@ export default function App() {
             <Log
                 turns={gameTurns}
             />
+            {winedPlayer && <GameBoard winner={winedPlayer}/>}
             <WinedPlayer wined={winedPlayer} isDraw={isDraw}/>
         </main>
     )
